@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { useTheme } from "@/context/ThemeContext";
+import { DieCutSticker, SpiderSenseZap } from "@/components/ui/StickerKit";
 
 const SPIDEY_RED = "#e23636";
 const SPIDEY_BLUE = "#006fb9";
@@ -102,10 +103,11 @@ export default function ExperienceIntro() {
           </span>
           {isSpideyMode && (
             <span
-              className="ml-3 font-display italic text-3xl"
+              className="ml-3 inline-flex items-center gap-1.5 font-display italic text-3xl"
               style={{ color: SPIDEY_BLUE }}
             >
               ✦
+              <SpiderSenseZap className="-translate-y-2" />
             </span>
           )}
         </h2>
@@ -118,11 +120,22 @@ export default function ExperienceIntro() {
       </div>
 
       <div className="relative flex shrink-0 flex-col items-start gap-5 lg:items-end lg:pb-1">
-        {isSpideyMode && (
+        {isSpideyMode ? (
           <div className="flex items-center gap-4">
             <HangingSpiderDoodle />
             <SpideyOriginSticker />
           </div>
+        ) : (
+          <DieCutSticker
+            rotate={3}
+            bgClass="bg-[#ebe8df] text-zinc-950"
+            className="hidden sm:inline-flex"
+          >
+            <span className="h-1.5 w-1.5 rounded-full bg-amber-600" />
+            <span className="font-mono text-[9.5px] font-bold uppercase tracking-[0.16em]">
+              PUNE → PROD
+            </span>
+          </DieCutSticker>
         )}
 
         <p

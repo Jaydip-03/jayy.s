@@ -200,7 +200,7 @@ export default function Footer() {
           </h2>
 
           {/* Sub-line */}
-          <p className="mx-auto mt-4 max-w-md text-[15px] leading-7 text-zinc-500">
+          <p className="mx-auto mt-4 max-w-md text-balance text-[15px] leading-7 text-zinc-500">
             {isSpideyMode
               ? "Spider-Jaydip is always on the line — day or night, rain or web-slinging."
               : "I read every message. Whether it's a role, a collab, or just to say hi."}
@@ -322,9 +322,9 @@ export default function Footer() {
               {/* Email with copy */}
               <li className="flex items-center justify-between gap-2">
                 <a href={`mailto:${email}`}
-                  className="group flex items-center gap-2.5 text-[13.5px] text-zinc-500 transition-colors duration-200 hover:text-white">
+                  className="group flex min-w-0 items-center gap-2.5 text-[13px] sm:text-[13.5px] text-zinc-500 transition-colors duration-200 hover:text-white">
                   <Mail className="h-3.5 w-3.5 shrink-0 text-zinc-600 transition-colors group-hover:text-white" />
-                  <span className="truncate max-w-[155px] sm:max-w-none">{email}</span>
+                  <span className="truncate">{email}</span>
                 </a>
                 <button type="button" onClick={handleCopyEmail}
                   className="flex shrink-0 items-center gap-1 rounded-md border border-white/[0.08] bg-white/[0.03] px-2 py-0.5 font-mono text-[10px] text-zinc-500 transition-all duration-200 hover:border-white/20 hover:text-white">

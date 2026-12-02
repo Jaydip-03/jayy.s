@@ -18,14 +18,22 @@ export default function AboutPage() {
   return (
     <main className="min-h-screen">
       <AboutIntro />
-      <AboutStory />
+      <div id="about-story">
+        <AboutStory />
+      </div>
       <AboutJourney />
       <AboutTestimonials />
       <AboutSnapshot />
       <AboutCollage />
-      <AboutStudioDesk />
-      <AboutStickerWall />
-      <AboutSignOff />
+      <div id="about-desk">
+        <AboutStudioDesk />
+      </div>
+      <div id="about-stickers">
+        <AboutStickerWall />
+      </div>
+      <div id="about-signoff">
+        <AboutSignOff />
+      </div>
     </main>
   );
 }

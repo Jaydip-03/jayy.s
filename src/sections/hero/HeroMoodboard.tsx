@@ -1,6 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { useState } from "react";
 
 function Float({
   children,
@@ -96,15 +97,34 @@ function Sunflower() {
   );
 }
 
-// ── 2. Vinyl Record 🎵 (Grooved LP with Warm Center Label) ──
+// ── 2. Vinyl Record 🎵 (Interactive Grooved LP) ───────────
 function VinylRecord() {
+  const [isSpinBoosted, setIsSpinBoosted] = useState(false);
+
   return (
-    <div className="group relative cursor-pointer select-none">
-      <div className="absolute inset-0 rounded-full blur-xl bg-cyan-500/[0.06]" />
+    <motion.button
+      type="button"
+      onClick={() => setIsSpinBoosted((prev) => !prev)}
+      whileHover={{ scale: 1.07 }}
+      whileTap={{ scale: 0.96 }}
+      aria-label="Toggle lo-fi vinyl spin speed"
+      className="group relative cursor-pointer select-none focus:outline-none"
+    >
+      <div
+        className={`absolute inset-0 rounded-full blur-xl transition-colors duration-300 ${
+          isSpinBoosted ? "bg-amber-400/20" : "bg-cyan-500/[0.06]"
+        }`}
+      />
       <motion.div
         animate={{ rotate: 360 }}
-        transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
-        className="relative flex h-[105px] w-[105px] items-center justify-center rounded-full bg-gradient-to-br from-[#1c1c20] via-[#0f0f11] to-[#17171a] p-1 shadow-[0_12px_32px_rgba(0,0,0,0.6)] ring-1 ring-white/10"
+        transition={{
+          duration: isSpinBoosted ? 4.5 : 18,
+          repeat: Infinity,
+          ease: "linear",
+        }}
+        className={`relative flex h-[105px] w-[105px] items-center justify-center rounded-full bg-gradient-to-br from-[#1c1c20] via-[#0f0f11] to-[#17171a] p-1 shadow-[0_12px_32px_rgba(0,0,0,0.6)] ring-1 transition-all duration-300 ${
+          isSpinBoosted ? "ring-amber-400/50" : "ring-white/10 group-hover:ring-white/25"
+        }`}
       >
         {/* Concentric Grooves */}
         <div className="absolute inset-2 rounded-full border border-white/[0.07]" />
@@ -121,7 +141,20 @@ function VinylRecord() {
           <div className="absolute h-2.5 w-2.5 rounded-full bg-black ring-1 ring-white/30" />
         </div>
       </motion.div>
-    </div>
+
+      <AnimatePresence>
+        {isSpinBoosted && (
+          <motion.span
+            initial={{ opacity: 0, y: 4, scale: 0.92 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 4, scale: 0.92 }}
+            className="absolute -bottom-6 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-amber-400/30 bg-zinc-950/90 px-2 py-0.5 font-mono text-[8.5px] uppercase tracking-wider text-amber-300 shadow-md"
+          >
+            ♪ spinning · lo-fi
+          </motion.span>
+        )}
+      </AnimatePresence>
+    </motion.button>
   );
 }
 
@@ -197,7 +230,11 @@ function BotanicalLeaf() {
 // ── 5. Vintage Postage Stamp / Polaroid 🏷️ ──────────────
 function PostageStamp() {
   return (
-    <div className="relative flex flex-col items-center rounded-sm bg-[#faf8f5] p-2 text-zinc-900 shadow-[0_8px_24px_rgba(0,0,0,0.45)] select-none">
+    <motion.div
+      whileHover={{ rotate: 3, scale: 1.07, y: -3 }}
+      transition={{ type: "spring", stiffness: 280, damping: 18 }}
+      className="relative flex cursor-pointer flex-col items-center rounded-sm bg-[#faf8f5] p-2 text-zinc-900 shadow-[0_8px_24px_rgba(0,0,0,0.45)] select-none"
+    >
       {/* Top washi tape hint */}
       <div className="absolute -top-2 left-1/2 -translate-x-1/2 h-3.5 w-10 bg-amber-400/35 backdrop-blur-[1px] rotate-[-2deg] rounded-xs" />
 
@@ -208,7 +245,7 @@ function PostageStamp() {
         <div className="absolute -bottom-2 -left-2 h-8 w-12 rounded-full bg-indigo-950/70" />
         <div className="absolute -bottom-3 right-0 h-9 w-12 rounded-full bg-rose-950/70" />
         <span className="relative z-10 font-mono text-[6px] font-bold tracking-widest text-white/90 uppercase">
-          PUNE · 2023
+          PUNE · 2026
         </span>
       </div>
 
@@ -216,14 +253,18 @@ function PostageStamp() {
         <span className="font-handwritten text-[11px] text-zinc-700 leading-none">craft</span>
         <span className="font-mono text-[7px] font-semibold text-zinc-400">10c</span>
       </div>
-    </div>
+    </motion.div>
   );
 }
 
 // ── 6. Minimal Open Book / Journal 📖 ─────────────────────
 function OpenBook() {
   return (
-    <div className="flex items-center gap-2.5 rounded-xl border border-white/[0.09] bg-white/[0.04] px-3.5 py-2.5 backdrop-blur-md select-none">
+    <motion.div
+      whileHover={{ y: -3, scale: 1.04 }}
+      transition={{ type: "spring", stiffness: 300, damping: 20 }}
+      className="group flex cursor-pointer items-center gap-2.5 rounded-xl border border-white/[0.09] bg-white/[0.04] px-3.5 py-2.5 backdrop-blur-md transition-colors hover:border-amber-400/30 hover:bg-white/[0.07] select-none"
+    >
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
         <path
           d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"
@@ -252,7 +293,67 @@ function OpenBook() {
         <p className="text-[11.5px] font-medium text-zinc-200 leading-none">Clean Code</p>
         <p className="mt-1 font-handwritten text-[12px] text-amber-300/80 leading-none">daily reader</p>
       </div>
-    </div>
+    </motion.div>
+  );
+}
+
+// ── Sketchbook Dashed Connector Lines ────────────────────
+function SketchConnectors() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 440 480"
+      fill="none"
+      className="pointer-events-none absolute inset-0 h-full w-full"
+    >
+      {/* Mug -> Sunflower */}
+      <motion.path
+        d="M84 118 C 115 92, 138 80, 160 82"
+        stroke="rgba(251, 191, 36, 0.25)"
+        strokeWidth="1.2"
+        strokeDasharray="4 5"
+        strokeLinecap="round"
+        initial={{ pathLength: 0, opacity: 0 }}
+        animate={{ pathLength: 1, opacity: 1 }}
+        transition={{ duration: 0.9, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
+      />
+      {/* Sunflower -> Vinyl */}
+      <motion.path
+        d="M254 74 C 288 52, 314 50, 336 58"
+        stroke="rgba(255, 255, 255, 0.16)"
+        strokeWidth="1.2"
+        strokeDasharray="4 5"
+        strokeLinecap="round"
+        initial={{ pathLength: 0, opacity: 0 }}
+        animate={{ pathLength: 1, opacity: 1 }}
+        transition={{ duration: 0.9, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      />
+      {/* Sunflower -> Postage Stamp -> Open Book */}
+      <motion.path
+        d="M206 184 C 228 242, 224 278, 210 318"
+        stroke="rgba(251, 191, 36, 0.2)"
+        strokeWidth="1.2"
+        strokeDasharray="4 5"
+        strokeLinecap="round"
+        initial={{ pathLength: 0, opacity: 0 }}
+        animate={{ pathLength: 1, opacity: 1 }}
+        transition={{ duration: 0.9, delay: 0.75, ease: [0.22, 1, 0.36, 1] }}
+      />
+      <motion.path
+        d="M254 374 C 284 398, 304 408, 326 410"
+        stroke="rgba(255, 255, 255, 0.14)"
+        strokeWidth="1.2"
+        strokeDasharray="4 5"
+        strokeLinecap="round"
+        initial={{ pathLength: 0, opacity: 0 }}
+        animate={{ pathLength: 1, opacity: 1 }}
+        transition={{ duration: 0.8, delay: 0.9, ease: [0.22, 1, 0.36, 1] }}
+      />
+      {/* Tiny transit-style junction dots */}
+      <circle cx="160" cy="82" r="2.5" fill="rgba(251, 191, 36, 0.45)" />
+      <circle cx="336" cy="58" r="2.5" fill="rgba(255, 255, 255, 0.3)" />
+      <circle cx="210" cy="318" r="2.5" fill="rgba(251, 191, 36, 0.45)" />
+    </svg>
   );
 }
 
@@ -294,9 +395,10 @@ function Sparkles() {
 // ── Main Moodboard Export ────────────────────────────────
 export default function HeroMoodboard() {
   return (
-    <aside className="relative hidden lg:flex items-center justify-end">
-      <div className="relative h-[480px] w-full max-w-[440px]">
+    <aside className="relative hidden md:flex items-center justify-end">
+      <div className="relative h-[480px] w-full max-w-[440px] md:scale-[0.84] md:origin-right lg:scale-100">
         <Rings />
+        <SketchConnectors />
         <Sparkles />
 
         {/* 1. Sunflower — Anchor piece, center top */}

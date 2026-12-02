@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 
 import Container from "@/components/ui/Container";
+import { SpiderSenseZap } from "@/components/ui/StickerKit";
 import { aboutContent } from "@/data/about";
 import { useTheme } from "@/context/ThemeContext";
 
@@ -345,6 +346,7 @@ export default function AboutIntro() {
                 {intro.line1}{" "}
                 <span className="relative inline-block whitespace-nowrap">
                   <SelectionBox>{intro.line2}</SelectionBox>
+                  <SpiderSenseZap className="ml-2 -translate-y-4" />
                   <DesignCursor label={intro.cursorLabel} />
                 </span>
               </>
@@ -380,6 +382,34 @@ export default function AboutIntro() {
           >
             {intro.tagline}
           </motion.p>
+
+          {/* Quick-Jump Chapter Pills */}
+          <motion.nav
+            aria-label="About page sections"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.38 }}
+            className="mt-7 flex flex-wrap items-center justify-center gap-2"
+          >
+            {[
+              { href: "#about-story", label: "Story" },
+              { href: "#about-desk", label: "Studio Desk ♪" },
+              { href: "#about-stickers", label: "Sticker Wall" },
+              { href: "#about-signoff", label: "Sign-off" },
+            ].map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className={`rounded-full border px-3.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] transition-all duration-200 hover:-translate-y-0.5 ${
+                  isSpideyMode
+                    ? "border-[#e23636]/30 bg-[#e23636]/10 text-zinc-200 hover:border-[#e23636] hover:text-white"
+                    : "border-white/10 bg-white/[0.04] text-zinc-400 hover:border-amber-400/40 hover:text-amber-300"
+                }`}
+              >
+                {item.label}
+              </a>
+            ))}
+          </motion.nav>
 
         </div>
       </Container>

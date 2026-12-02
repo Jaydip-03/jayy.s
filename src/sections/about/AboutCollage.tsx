@@ -1,28 +1,50 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { RotateCcw } from "lucide-react";
 
 import Container from "@/components/ui/Container";
+import { SpideyBurstSticker, SpiderSenseZap } from "@/components/ui/StickerKit";
+import { useTheme } from "@/context/ThemeContext";
 
-// ── Hover Caption Tooltip (Ultra High Z-Index) ────────────────────
+const SPIDEY_RED = "#e23636";
+const SPIDEY_BLUE = "#006fb9";
 
-function HoverCaption({ label, caption }: { label: string; caption: string }) {
+// ── Hover Caption Tooltip (Smart Top/Bottom Placement) ────────────
+
+function HoverCaption({
+  label,
+  caption,
+  placement = "bottom",
+}: {
+  label: string;
+  caption: string;
+  placement?: "top" | "bottom";
+}) {
+  const isTop = placement === "top";
+
   return (
     <motion.div
-      initial={{ opacity: 0, y: 6, scale: 0.95 }}
+      initial={{ opacity: 0, y: isTop ? -6 : 6, scale: 0.95 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, y: 6, scale: 0.95 }}
+      exit={{ opacity: 0, y: isTop ? -6 : 6, scale: 0.95 }}
       transition={{ duration: 0.16, ease: "easeOut" }}
-      className="pointer-events-none absolute left-1/2 top-full z-[9999] mt-3 w-[220px] -translate-x-1/2"
+      className={`pointer-events-none absolute left-1/2 z-[9999] w-[220px] -translate-x-1/2 ${
+        isTop ? "bottom-full mb-3" : "top-full mt-3"
+      }`}
     >
-      {/* Top Center Pointer Triangle (▲) */}
-      <div className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 bg-[#1f1f23]" />
-      
+      {/* Pointer Triangle */}
+      <div
+        className={`absolute left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 bg-[#1f1f23] ${
+          isTop ? "-bottom-1.5" : "-top-1.5"
+        }`}
+      />
+
       {/* Dark Tooltip Card */}
-      <div className="rounded-xl border border-white/10 bg-[#1f1f23] p-3.5 shadow-[0_25px_50px_rgba(0,0,0,0.9)] backdrop-blur-md">
-        <p className="font-mono text-[9px] uppercase tracking-[0.26em] text-neutral-400">
+      <div className="rounded-xl border border-white/15 bg-[#1f1f23]/95 p-3.5 shadow-[0_25px_50px_rgba(0,0,0,0.9)] backdrop-blur-md">
+        <p className="font-mono text-[9px] uppercase tracking-[0.26em] text-amber-300/90">
           {label}
         </p>
         <div className="my-2 h-px w-full bg-white/10" />
@@ -34,12 +56,14 @@ function HoverCaption({ label, caption }: { label: string; caption: string }) {
   );
 }
 
-// ── Hoverable Item Wrapper (Elevates Outer Stacking Context) ─────
+// ── Draggable + Hoverable Item Wrapper ────────────────────────────
 
 function HoverableItem({
   label,
   caption,
   rotate,
+  placement = "bottom",
+  dragConstraints,
   className = "",
   style = {},
   children,
@@ -47,32 +71,44 @@ function HoverableItem({
   label: string;
   caption: string;
   rotate: number;
+  placement?: "top" | "bottom";
+  dragConstraints: React.RefObject<HTMLDivElement | null>;
   className?: string;
   style?: React.CSSProperties;
   children: React.ReactNode;
 }) {
   const [hovered, setHovered] = useState(false);
+  const [dragging, setDragging] = useState(false);
 
   return (
     <div
       className={className}
       style={{
         ...style,
-        zIndex: hovered ? 9999 : undefined,
+        zIndex: dragging || hovered ? 9999 : undefined,
       }}
     >
       <motion.div
+        drag
+        dragConstraints={dragConstraints}
+        dragElastic={0.14}
+        dragMomentum={false}
         style={{ rotate }}
         whileHover={{ scale: 1.05, rotate: 0 }}
+        whileDrag={{ scale: 1.08, rotate: 0, cursor: "grabbing" }}
         transition={{ type: "spring", stiffness: 320, damping: 22 }}
         onHoverStart={() => setHovered(true)}
         onHoverEnd={() => setHovered(false)}
-        className="relative cursor-pointer"
+        onDragStart={() => setDragging(true)}
+        onDragEnd={() => setDragging(false)}
+        className="relative cursor-grab active:cursor-grabbing"
       >
         {children}
       </motion.div>
       <AnimatePresence>
-        {hovered && <HoverCaption label={label} caption={caption} />}
+        {hovered && !dragging && (
+          <HoverCaption label={label} caption={caption} placement={placement} />
+        )}
       </AnimatePresence>
     </div>
   );
@@ -265,13 +301,16 @@ function RedAsteriskSticker() {
 // ── Main Collage Component ────────────────────────────────────────
 
 export default function AboutCollage() {
+  const { isSpideyMode } = useTheme();
+  const boardRef = useRef<HTMLDivElement | null>(null);
+  const [boardKey, setBoardKey] = useState(0);
+
   return (
-    <section className="relative overflow-hidden bg-black py-10 text-white md:py-14">
-      
+    <section className="relative overflow-hidden bg-black py-12 text-white md:py-16">
       {/* Subtle Dark Graph Grid Overlay on Black */}
       <svg
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.14]"
+        className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.16]"
         xmlns="http://www.w3.org/2000/svg"
       >
         <defs>
@@ -284,7 +323,7 @@ export default function AboutCollage() {
             <path
               d="M 32 0 L 0 0 0 32"
               fill="none"
-              stroke="rgba(255,255,255,0.3)"
+              stroke={isSpideyMode ? "rgba(226,54,54,0.28)" : "rgba(255,255,255,0.28)"}
               strokeWidth="0.6"
             />
           </pattern>
@@ -292,17 +331,114 @@ export default function AboutCollage() {
         <rect width="100%" height="100%" fill="url(#exact-scrapbook-grid)" />
       </svg>
 
-      <Container className="relative z-10">
-        <div className="flex justify-center">
+      {/* Subtle Ambient Glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[580px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[130px] opacity-25"
+        style={{
+          background: isSpideyMode
+            ? `radial-gradient(circle, ${SPIDEY_RED}40 0%, ${SPIDEY_BLUE}30 55%, transparent 80%)`
+            : "radial-gradient(circle, rgba(251,191,36,0.18) 0%, rgba(168,85,247,0.12) 55%, transparent 80%)",
+        }}
+      />
 
-          {/* Unified Physical Scrapbook Spread (Matching Mockup 1:1) */}
-          <div className="relative h-[480px] w-full max-w-[820px] sm:h-[510px]">
+      <Container className="relative z-10">
+        {/* Micro-Header & Interactive Hint */}
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] pb-4">
+          <div className="flex items-center gap-2.5">
+            <span
+              className="h-1.5 w-1.5 rounded-full"
+              style={{ backgroundColor: isSpideyMode ? SPIDEY_RED : "#fbbf24" }}
+            />
+            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.26em] text-zinc-400">
+              {isSpideyMode ? "DAILY BUGLE // SCRAPBOOK" : "OFF THE CLOCK // SCRAPBOOK"}
+            </p>
+            {isSpideyMode && <SpiderSenseZap className="scale-75" />}
+          </div>
+
+          <div className="flex items-center gap-4">
+            <span
+              className={`hidden sm:inline-block font-handwritten text-base -rotate-2 ${
+                isSpideyMode ? "text-sky-400" : "text-amber-300/80"
+              }`}
+            >
+              drag or hover any piece ↘
+            </span>
+
+            <button
+              type="button"
+              onClick={() => setBoardKey((k) => k + 1)}
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-zinc-400 transition-colors hover:border-white/25 hover:text-white cursor-pointer"
+            >
+              <RotateCcw className="h-3 w-3" />
+              <span>Reset board</span>
+            </button>
+          </div>
+        </div>
+
+        <div className="flex justify-center overflow-x-clip">
+          {/* Unified Physical Scrapbook Spread (Scaled cleanly on small phones) */}
+          <div
+            key={boardKey}
+            ref={boardRef}
+            className="relative h-[340px] w-[660px] origin-top scale-[0.55] sm:h-[510px] sm:w-full sm:max-w-[820px] sm:scale-100"
+          >
+            {/* Pinboard Yarn / Web-Strand Connectors */}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 820 510"
+              fill="none"
+              className="pointer-events-none absolute inset-0 z-10 h-full w-full"
+            >
+              <path
+                d="M105 22 C 185 45, 225 65, 268 100"
+                stroke={isSpideyMode ? "rgba(226,54,54,0.38)" : "rgba(251,191,36,0.28)"}
+                strokeWidth="1.3"
+                strokeDasharray="5 5"
+                strokeLinecap="round"
+              />
+              <path
+                d="M268 100 C 350 72, 430 48, 505 28"
+                stroke={isSpideyMode ? "rgba(0,111,185,0.42)" : "rgba(255,255,255,0.2)"}
+                strokeWidth="1.3"
+                strokeDasharray="5 5"
+                strokeLinecap="round"
+              />
+              <path
+                d="M268 100 C 275 180, 285 220, 295 266"
+                stroke={isSpideyMode ? "rgba(226,54,54,0.38)" : "rgba(251,191,36,0.28)"}
+                strokeWidth="1.3"
+                strokeDasharray="5 5"
+                strokeLinecap="round"
+              />
+              <path
+                d="M295 266 C 365 275, 420 265, 488 256"
+                stroke={isSpideyMode ? "rgba(0,111,185,0.42)" : "rgba(255,255,255,0.2)"}
+                strokeWidth="1.3"
+                strokeDasharray="5 5"
+                strokeLinecap="round"
+              />
+            </svg>
+
+            {/* Extra Draggable Spidey Sticker in Spidey Mode */}
+            {isSpideyMode && (
+              <HoverableItem
+                label="SPIDER-VERSE"
+                caption="friendly neighborhood full-stack engineer."
+                rotate={8}
+                dragConstraints={boardRef}
+                className="absolute left-[590px] top-[45px] z-40"
+              >
+                <SpideyBurstSticker label="THWIP!" sub="EARTH-1610" rotate={6} />
+              </HoverableItem>
+            )}
 
             {/* 1. TOP-LEFT: Bookshelf Polaroid + Red Pin */}
             <HoverableItem
               label="CURIOUS READER"
               caption="always learning. fascinated by books, history, and how things work under the hood."
               rotate={-5}
+              dragConstraints={boardRef}
               className="absolute left-[20px] top-[15px] z-20"
             >
               <div className="relative w-[155px] rounded-lg bg-[#f9f8f5] p-2.5 pb-4 shadow-[0_16px_35px_rgba(0,0,0,0.7)] ring-1 ring-black/10 sm:w-[170px]">
@@ -324,6 +460,7 @@ export default function AboutCollage() {
               label="MUSIC"
               caption="good music fuels every creative session."
               rotate={-20}
+              dragConstraints={boardRef}
               className="absolute left-[195px] top-[20px] z-40"
             >
               <GuitarSticker />
@@ -334,6 +471,7 @@ export default function AboutCollage() {
               label="PHILOSOPHY"
               caption="stay curious, build with intent, and keep experimenting."
               rotate={-3}
+              dragConstraints={boardRef}
               className="absolute left-[175px] top-[95px] z-30"
             >
               <div className="relative w-[170px] rounded-2xl bg-[#dcd4ff] p-4 shadow-[0_18px_40px_rgba(0,0,0,0.5)] sm:w-[185px]">
@@ -364,6 +502,7 @@ export default function AboutCollage() {
               label="PUNE // BASE"
               caption="Pune — where the code, the craft, and the engineering journey grow."
               rotate={4}
+              dragConstraints={boardRef}
               className="absolute left-[410px] top-[20px] z-20"
             >
               <div className="relative w-[175px] rounded-lg bg-[#f9f8f5] p-2.5 pb-3 shadow-[0_16px_35px_rgba(0,0,0,0.7)] ring-1 ring-black/10 sm:w-[195px]">
@@ -390,6 +529,7 @@ export default function AboutCollage() {
               label="OBSERVATION"
               caption="paying attention to details that others overlook."
               rotate={-8}
+              dragConstraints={boardRef}
               className="absolute left-[380px] top-[165px] z-40"
             >
               <MicroscopeSticker />
@@ -424,6 +564,8 @@ export default function AboutCollage() {
               label="SPARK"
               caption="inspiration in unexpected places."
               rotate={-8}
+              placement="top"
+              dragConstraints={boardRef}
               className="absolute left-[10px] top-[245px] z-30"
             >
               <StarSparkleSticker />
@@ -434,6 +576,8 @@ export default function AboutCollage() {
               label="GOLDEN HOUR"
               caption="the calm before the code. ocean waves at sunset."
               rotate={-7}
+              placement="top"
+              dragConstraints={boardRef}
               className="absolute left-[45px] top-[225px] z-30"
             >
               <div className="relative w-[155px] rounded-lg bg-[#f9f8f5] p-2.5 pb-3 shadow-[0_18px_38px_rgba(0,0,0,0.7)] ring-1 ring-black/10 sm:w-[175px]">
@@ -460,6 +604,8 @@ export default function AboutCollage() {
               label="CURIOSITY"
               caption="curiosity is the fuel. consistency is the engine."
               rotate={2}
+              placement="top"
+              dragConstraints={boardRef}
               className="absolute left-[215px] top-[260px] z-30"
             >
               <div className="relative w-[150px] rounded-2xl bg-[#fef08a] p-3.5 shadow-[0_16px_36px_rgba(0,0,0,0.5)] sm:w-[165px]">
@@ -484,6 +630,8 @@ export default function AboutCollage() {
               label="BUILDER MINDSET"
               caption="make it, break it, understand it, build it better."
               rotate={-2}
+              placement="top"
+              dragConstraints={boardRef}
               className="absolute left-[395px] top-[250px] z-30"
             >
               <div
@@ -520,6 +668,8 @@ export default function AboutCollage() {
               label="STAY CHILL"
               caption="calm mindset, steady progress."
               rotate={-3}
+              placement="top"
+              dragConstraints={boardRef}
               className="absolute left-[595px] top-[205px] z-40"
             >
               <LlamaSticker />
@@ -530,6 +680,8 @@ export default function AboutCollage() {
               label="CREATIVE SPARK"
               caption="details that bring the composition together."
               rotate={12}
+              placement="top"
+              dragConstraints={boardRef}
               className="absolute left-[605px] top-[325px] z-40"
             >
               <RedAsteriskSticker />

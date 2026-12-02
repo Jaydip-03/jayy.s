@@ -37,6 +37,7 @@ import {
 
 import type { IconType } from "react-icons";
 import type { LucideIcon } from "lucide-react";
+import { useTheme } from "@/context/ThemeContext";
 
 export type SkillIcon = IconType | LucideIcon;
 
@@ -365,6 +366,8 @@ export default function SkillsBlueprint({
   activeTech,
   onSelectTech,
 }: SkillsBlueprintProps) {
+  const { isSpideyMode } = useTheme();
+
   return (
     <div className="divide-y divide-zinc-200/90 border-y border-zinc-200/90">
       {architectureLayers.map((layer, index) => {
@@ -377,15 +380,17 @@ export default function SkillsBlueprint({
             key={layer.id}
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
+            viewport={{ once: true, amount: 0.06 }}
             transition={{
-              duration: 0.5,
-              delay: index * 0.06,
+              duration: 0.45,
+              delay: index * 0.05,
               ease: [0.22, 1, 0.36, 1],
             }}
             className={`py-5 transition-colors duration-300 sm:py-6 ${
               hasActiveInLayer
-                ? "rounded-2xl bg-white/70 px-4 -mx-4 ring-1 ring-zinc-950/10 shadow-xs"
+                ? isSpideyMode
+                  ? "rounded-2xl bg-white/80 px-4 -mx-4 ring-1 ring-[#e23636]/25 shadow-xs"
+                  : "rounded-2xl bg-white/70 px-4 -mx-4 ring-1 ring-zinc-950/10 shadow-xs"
                 : ""
             }`}
           >
@@ -422,7 +427,9 @@ export default function SkillsBlueprint({
                     onMouseEnter={() => onSelectTech(tech)}
                     className={`group relative inline-flex items-center gap-2 rounded-xl border px-3 py-1.5 text-xs font-medium transition-all duration-200 select-none ${
                       isSelected
-                        ? "border-zinc-950 bg-zinc-950 text-white shadow-md scale-[1.03] z-10 ring-2 ring-zinc-950/20"
+                        ? isSpideyMode
+                          ? "border-[#e23636] bg-[#e23636] text-white shadow-md scale-[1.03] z-10 ring-2 ring-[#e23636]/25"
+                          : "border-zinc-950 bg-zinc-950 text-white shadow-md scale-[1.03] z-10 ring-2 ring-zinc-950/20"
                         : tech.highlight
                         ? "border-zinc-900 bg-white text-zinc-950 shadow-2xs hover:border-zinc-950 hover:bg-zinc-50 hover:shadow-xs"
                         : "border-zinc-200/90 bg-white/90 text-zinc-800 shadow-2xs hover:border-zinc-400 hover:bg-white hover:shadow-xs"

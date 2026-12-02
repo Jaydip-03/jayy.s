@@ -267,7 +267,7 @@ export default function Navbar({ initialVisible = false }: NavbarProps) {
             <Link
               href="/contact"
               onClick={() => setIsOpen(false)}
-              className={`group inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs text-white transition-all duration-300 sm:px-4 sm:py-2 sm:text-sm ${
+              className={`group inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-xs text-white transition-all duration-300 sm:px-4 sm:py-2 sm:text-sm ${
                 effectiveSpidey
                   ? "border-[#e23636]/50 bg-[#e23636]/10 hover:border-[#e23636] hover:bg-[#e23636]/20 shadow-[0_0_15px_rgba(226,54,54,0.15)]"
                   : "border-white/10 bg-black/40 hover:border-white/25 hover:bg-white/[0.06]"
@@ -300,25 +300,9 @@ export default function Navbar({ initialVisible = false }: NavbarProps) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-3 overflow-hidden rounded-3xl border border-white/[0.08] bg-black/90 backdrop-blur-xl md:hidden"
+              className="mt-3 overflow-hidden rounded-3xl border border-white/[0.10] bg-zinc-950/95 shadow-2xl backdrop-blur-xl md:hidden"
             >
               <div className="flex flex-col divide-y divide-white/[0.06] px-5">
-                {/* Command Palette Mobile Entry */}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setIsOpen(false);
-                    openCommandPalette();
-                  }}
-                  className="flex items-center justify-between py-4 text-[15px] text-zinc-300 transition-colors hover:text-white font-mono"
-                >
-                  <span className="flex items-center gap-2.5">
-                    <Search className="h-4 w-4 text-zinc-400" />
-                    <span>Command Palette</span>
-                  </span>
-                  <span className="rounded bg-white/10 px-2 py-0.5 text-[11px] text-zinc-400">⌘K</span>
-                </button>
-
                 {navLinks.map((link) => {
                   const active = isActiveLink(link.href);
                   return (

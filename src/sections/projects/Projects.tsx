@@ -60,7 +60,7 @@ export default function Projects() {
   return (
     <Section
       id="projects"
-      className="relative overflow-hidden bg-[#f5f5f0] py-24 text-zinc-950 md:py-32"
+      className="relative overflow-hidden bg-[#f5f5f0] pt-10 pb-16 text-zinc-950 md:pt-12 md:pb-20"
     >
       {/* ── Subtle Architectural Paper Dot Grid Texture ── */}
       <div

@@ -22,7 +22,7 @@ export default function ProjectGrid() {
   if (!mainProject) return null;
 
   return (
-    <div className="space-y-14 sm:space-y-16 lg:space-y-20">
+    <div className="space-y-10 sm:space-y-12">
       <ProjectFeatured project={mainProject} />
 
       {supportingProjects.length > 0 && (

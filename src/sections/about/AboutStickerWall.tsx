@@ -12,6 +12,7 @@ import {
   Palette,
 } from "lucide-react";
 import Container from "@/components/ui/Container";
+import { useTheme } from "@/context/ThemeContext";
 
 
 // ── Web Audio Synthesizer (Realistic Thumbtack Pin & Sticker Slap) ──
@@ -145,7 +146,7 @@ const stickerCatalog = [
   { id: "thwip", label: "Thwip", emoji: "🕸️", text: "THWIP!", style: "border-purple-400 bg-purple-600 text-white font-mono font-black" },
   { id: "jordan", label: "Sneaker", emoji: "👟", style: "border-white bg-neutral-900 text-white" },
   { id: "chrome-star", label: "Y2K Star", emoji: "✨", style: "border-cyan-400 bg-cyan-400 text-neutral-950" },
-  { id: "mumbai", label: "Mumbai", emoji: "📍", text: "MUMBAI", style: "border-orange-400 bg-orange-600 text-white font-mono font-bold" },
+  { id: "pune", label: "Pune", emoji: "📍", text: "PUNE", style: "border-orange-400 bg-orange-600 text-white font-mono font-bold" },
 ];
 
 const defaultItems: PlacedItem[] = [
@@ -220,8 +221,10 @@ const defaultItems: PlacedItem[] = [
 ];
 
 export default function AboutStickerWall() {
+  const { isSpideyMode } = useTheme();
   const [items, setItems] = useState<PlacedItem[]>([]);
-  const [canvasBg, setCanvasBg] = useState<CanvasBgOption>("grid");
+  const [manualBg, setManualBg] = useState<CanvasBgOption | null>(null);
+  const canvasBg: CanvasBgOption = manualBg ?? (isSpideyMode ? "spidey" : "grid");
   const [selectedSticker, setSelectedSticker] = useState<typeof stickerCatalog[0] | null>(null);
   const [noteText, setNoteText] = useState("");
   const [authorName, setAuthorName] = useState("");
@@ -418,7 +421,7 @@ export default function AboutStickerWall() {
               ].map((opt) => (
                 <button
                   key={opt.id}
-                  onClick={() => setCanvasBg(opt.id as CanvasBgOption)}
+                  onClick={() => setManualBg(opt.id as CanvasBgOption)}
                   className={`px-2.5 py-1 rounded-lg text-[10px] font-mono uppercase tracking-wider transition-all ${
                     canvasBg === opt.id
                       ? "bg-white text-black font-bold shadow-sm"

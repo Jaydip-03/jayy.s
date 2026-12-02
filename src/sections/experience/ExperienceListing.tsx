@@ -152,7 +152,26 @@ export default function ExperienceListing() {
             </div>
 
             <h1 className="mt-3 font-display text-4xl font-normal tracking-[-0.04em] text-zinc-950 sm:text-5xl md:text-6xl lg:text-[4.25rem] leading-[1.05]">
-              {isSpideyMode ? "The Spider-Log." : "Career Timeline."}
+              <span className="relative inline-block">
+                {isSpideyMode ? "The Spider-Log." : "Career Timeline."}
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 260 16"
+                  fill="none"
+                  className="pointer-events-none absolute -bottom-1.5 left-0 h-3.5 w-full overflow-visible"
+                  preserveAspectRatio="none"
+                >
+                  <motion.path
+                    d="M3 10 C 68 4, 168 13, 256 6"
+                    stroke={isSpideyMode ? SPIDEY_RED : "#d97706"}
+                    strokeWidth="3.2"
+                    strokeLinecap="round"
+                    initial={{ pathLength: 0, opacity: 0 }}
+                    animate={{ pathLength: 1, opacity: 0.85 }}
+                    transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+                  />
+                </svg>
+              </span>
               {isSpideyMode && (
                 <span
                   className="ml-3 font-display italic text-3xl sm:text-4xl"
@@ -198,22 +217,38 @@ export default function ExperienceListing() {
 
           {/* Quick Telemetry Strip */}
           <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4 font-mono text-xs">
-            <div className="rounded-xl border border-zinc-200/90 bg-white/80 p-4 shadow-2xs backdrop-blur-xs">
+            <div
+              className={`rounded-xl border border-zinc-200/90 bg-white/85 p-4 shadow-2xs backdrop-blur-xs transition-all duration-300 hover:-translate-y-0.5 hover:bg-white hover:shadow-sm ${
+                isSpideyMode ? "hover:border-[#e23636]/40" : "hover:border-amber-500/40"
+              }`}
+            >
               <span className="block text-[9.5px] uppercase tracking-wider text-zinc-500">Current Role</span>
               <span className="mt-1 block font-bold text-zinc-950 truncate">Full Stack Intern</span>
               <span className="text-[10px] text-zinc-500">Robowaves Tech</span>
             </div>
-            <div className="rounded-xl border border-zinc-200/90 bg-white/80 p-4 shadow-2xs backdrop-blur-xs">
+            <div
+              className={`rounded-xl border border-zinc-200/90 bg-white/85 p-4 shadow-2xs backdrop-blur-xs transition-all duration-300 hover:-translate-y-0.5 hover:bg-white hover:shadow-sm ${
+                isSpideyMode ? "hover:border-[#e23636]/40" : "hover:border-amber-500/40"
+              }`}
+            >
               <span className="block text-[9.5px] uppercase tracking-wider text-zinc-500">Specialization</span>
               <span className="mt-1 block font-bold text-zinc-950 truncate">Spring Boot &amp; Java</span>
               <span className="text-[10px] text-zinc-500">Enterprise Backend</span>
             </div>
-            <div className="rounded-xl border border-zinc-200/90 bg-white/80 p-4 shadow-2xs backdrop-blur-xs">
+            <div
+              className={`rounded-xl border border-zinc-200/90 bg-white/85 p-4 shadow-2xs backdrop-blur-xs transition-all duration-300 hover:-translate-y-0.5 hover:bg-white hover:shadow-sm ${
+                isSpideyMode ? "hover:border-[#e23636]/40" : "hover:border-amber-500/40"
+              }`}
+            >
               <span className="block text-[9.5px] uppercase tracking-wider text-zinc-500">Academic Base</span>
               <span className="mt-1 block font-bold text-zinc-950 truncate">B.Tech IT (2025)</span>
               <span className="text-[10px] text-zinc-500">Pune, India</span>
             </div>
-            <div className="rounded-xl border border-zinc-200/90 bg-white/80 p-4 shadow-2xs backdrop-blur-xs">
+            <div
+              className={`rounded-xl border border-zinc-200/90 bg-white/85 p-4 shadow-2xs backdrop-blur-xs transition-all duration-300 hover:-translate-y-0.5 hover:bg-white hover:shadow-sm ${
+                isSpideyMode ? "hover:border-[#e23636]/40" : "hover:border-amber-500/40"
+              }`}
+            >
               <span className="block text-[9.5px] uppercase tracking-wider text-zinc-500">Primary Objective</span>
               <span className="mt-1 block font-bold text-emerald-700 truncate">Full-Time SDE</span>
               <span className="text-[10px] text-emerald-600">Immediate Start</span>
@@ -223,11 +258,22 @@ export default function ExperienceListing() {
       </header>
 
       {/* ─────────────────────────────────────────────────────────────
-          2. TIMELINE CHAPTERS: CLEAN STATION-RAIL DESIGN
+          2. TIMELINE CHAPTERS: CONNECTED STATION-RAIL DESIGN
           ───────────────────────────────────────────────────────────── */}
       <section className="relative py-16 sm:py-24">
         <Container className="relative z-10">
-          <div className="space-y-12 sm:space-y-16">
+          <div className="relative space-y-12 sm:space-y-14 md:pl-10">
+            {/* Continuous vertical station rail on desktop */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-10 left-3.5 top-8 hidden w-[2px] md:block"
+              style={{
+                background: isSpideyMode
+                  ? "linear-gradient(180deg, #e23636 0%, #006fb9 60%, rgba(24,24,27,0.12) 100%)"
+                  : "linear-gradient(180deg, #10b981 0%, #d97706 50%, rgba(24,24,27,0.12) 100%)",
+              }}
+            />
+
             {experiences.map((experience, index) => {
               const relatedProj = experience.relatedProject
                 ? projects.find((p) => p.slug === experience.relatedProject)
@@ -239,10 +285,41 @@ export default function ExperienceListing() {
                   id={experience.slug}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="group relative rounded-3xl border border-zinc-200/90 bg-white p-6 sm:p-10 shadow-2xs transition-all duration-300 hover:border-zinc-400 hover:shadow-md"
+                  viewport={{ once: true, amount: 0.1 }}
+                  transition={{ duration: 0.5, delay: index * 0.08 }}
+                  className={`group relative overflow-hidden rounded-3xl border border-zinc-200/90 bg-white p-6 sm:p-10 shadow-2xs transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_rgba(24,24,27,0.06)] ${
+                    isSpideyMode ? "hover:border-[#e23636]/40" : "hover:border-zinc-400"
+                  }`}
                 >
+                  {/* Top-edge hover accent line */}
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute inset-x-0 top-0 h-[2.5px] origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100 ${
+                      isSpideyMode ? "bg-[#e23636]" : "bg-amber-500"
+                    }`}
+                  />
+
+                  {/* Station Node on Desktop Rail */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -left-[33px] top-10 hidden h-3.5 w-3.5 items-center justify-center rounded-full border-2 border-[#f5f5f0] md:flex"
+                    style={{
+                      backgroundColor: experience.current
+                        ? isSpideyMode
+                          ? SPIDEY_RED
+                          : "#10b981"
+                        : isSpideyMode
+                        ? "#006fb9"
+                        : "#d97706",
+                    }}
+                  >
+                    {experience.current && (
+                      <span
+                        className="absolute inline-flex h-5 w-5 animate-ping rounded-full opacity-35"
+                        style={{ backgroundColor: isSpideyMode ? SPIDEY_RED : "#10b981" }}
+                      />
+                    )}
+                  </span>
                   {/* Top Chapter Metadata */}
                   <div className="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-100 pb-5 font-mono text-xs">
                     <div className="flex items-center gap-3">
@@ -392,7 +469,9 @@ export default function ExperienceListing() {
               return (
                 <div
                   key={category.name}
-                  className="rounded-2xl border border-zinc-200 bg-[#fbfbf9] p-5 sm:p-6 shadow-2xs"
+                  className={`rounded-2xl border border-zinc-200 bg-[#fbfbf9] p-5 sm:p-6 shadow-2xs transition-all duration-300 hover:-translate-y-0.5 hover:bg-white hover:shadow-sm ${
+                    isSpideyMode ? "hover:border-[#e23636]/35" : "hover:border-amber-500/40"
+                  }`}
                 >
                   <div className="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-zinc-900">
                     <Icon className="h-4 w-4 text-zinc-700" />
@@ -431,7 +510,7 @@ export default function ExperienceListing() {
           </h2>
 
           <div className="mt-8 grid gap-6 sm:grid-cols-3">
-            <div className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-2xs">
+            <div className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-2xs transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-500/40 hover:shadow-sm">
               <span className="font-mono text-xs font-bold text-emerald-700 uppercase tracking-wider block">
                 01 // SECURITY BY DEFAULT
               </span>
@@ -443,7 +522,7 @@ export default function ExperienceListing() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-2xs">
+            <div className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-2xs transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-500/40 hover:shadow-sm">
               <span className="font-mono text-xs font-bold text-blue-700 uppercase tracking-wider block">
                 02 // CONCURRENCY RESILIENCE
               </span>
@@ -455,7 +534,7 @@ export default function ExperienceListing() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-2xs">
+            <div className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-2xs transition-all duration-300 hover:-translate-y-0.5 hover:border-purple-500/40 hover:shadow-sm">
               <span className="font-mono text-xs font-bold text-purple-700 uppercase tracking-wider block">
                 03 // INTENTIONAL SIMPLICITY
               </span>
@@ -471,30 +550,31 @@ export default function ExperienceListing() {
       </section>
 
       {/* ─────────────────────────────────────────────────────────────
-          5. BOTTOM HIRING CTA
+          5. BOTTOM HIRING CTA (Warm Paper Card before Global Footer)
           ───────────────────────────────────────────────────────────── */}
-      <footer className="border-t border-zinc-200/90 bg-zinc-950 py-16 sm:py-24 text-white">
+      <section className="border-t border-zinc-200/90 bg-[#ebe8df] py-16 sm:py-20 text-zinc-950">
         <Container className="relative z-10">
           <div className="mx-auto max-w-2xl text-center">
-            <div className="mb-3 inline-flex items-center gap-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-400">
+            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-zinc-950/10 bg-white/80 px-3 py-1">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-zinc-700">
                 AVAILABLE FOR HIRE
               </p>
             </div>
 
-            <h2 className="font-display text-3xl sm:text-5xl font-normal leading-tight">
+            <h2 className="font-display text-3xl sm:text-5xl font-normal leading-tight text-zinc-950">
               Ready to add a dedicated Java Full-Stack Engineer to your team?
             </h2>
 
-            <p className="mt-4 text-sm sm:text-base text-zinc-400 leading-relaxed">
+            <p className="mt-4 text-sm sm:text-base text-zinc-600 leading-relaxed">
               I am open to full-time developer roles, product engineering teams, and high-impact software challenges in Pune, India or remote.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3 text-xs font-bold uppercase tracking-wider text-black shadow-lg transition-all hover:bg-zinc-200 cursor-pointer active:scale-95"
+                className="inline-flex items-center gap-2 rounded-full px-7 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-lg transition-all hover:opacity-90 cursor-pointer active:scale-95"
+                style={{ backgroundColor: isSpideyMode ? SPIDEY_RED : "#09090b" }}
               >
                 <span>Get In Touch</span>
                 <ArrowUpRight className="h-4 w-4" />
@@ -504,7 +584,7 @@ export default function ExperienceListing() {
                 href="/resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:border-white hover:bg-white/[0.08] cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-full border border-zinc-950/20 bg-white/80 px-6 py-3 text-xs font-bold uppercase tracking-wider text-zinc-900 transition-colors hover:border-zinc-950 hover:bg-white cursor-pointer"
               >
                 <Download className="h-3.5 w-3.5" />
                 <span>View Full Resume</span>
@@ -512,7 +592,7 @@ export default function ExperienceListing() {
             </div>
           </div>
         </Container>
-      </footer>
+      </section>
     </main>
   );
 }

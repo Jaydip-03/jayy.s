@@ -36,8 +36,9 @@ export const testimonials: Testimonial[] = [
   },
   {
     id: "5",
-    quote: "A note from Harshal is on its way.",
+    quote:
+      "If something breaks at 2 AM, Jaydip is the first person we call 😂. He'll debug the whole backend, redesign the UI, and still say 'easy tha bhai'.",
     name: "Harshal",
-    role: "Friend",
+    role: "caloj Mittar",
   },
 ];

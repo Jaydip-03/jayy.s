@@ -4,6 +4,11 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 
 import Container from "@/components/ui/Container";
+import {
+  DieCutSticker,
+  SpideyBurstSticker,
+  SpiderSenseZap,
+} from "@/components/ui/StickerKit";
 import { aboutContent } from "@/data/about";
 import { useTheme } from "@/context/ThemeContext";
 
@@ -74,6 +79,16 @@ export default function AboutStory() {
 
   return (
     <section className="relative overflow-hidden border-b border-neutral-200 bg-[#f5f5f0] pt-20 pb-16 text-zinc-950 sm:pt-24 sm:pb-20">
+      {/* Subtle Architectural Paper Dot Grid Texture */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-[0.045]"
+        style={{
+          backgroundImage: "radial-gradient(#18181b 1px, transparent 1px)",
+          backgroundSize: "24px 24px",
+        }}
+      />
+
       {/* Background Decor */}
       {isSpideyMode && (
         <>
@@ -114,15 +129,34 @@ export default function AboutStory() {
             <h2 className="mt-3 font-display text-4xl font-normal leading-[1.08] tracking-[-0.04em] text-neutral-950 sm:text-5xl">
               {story.title}
               <br />
-              <span className="italic font-normal text-neutral-500">
+              <span className="relative inline-block italic font-normal text-neutral-600">
                 {story.italic}
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 240 14"
+                  fill="none"
+                  className="pointer-events-none absolute -bottom-1.5 left-0 h-3 w-full overflow-visible"
+                  preserveAspectRatio="none"
+                >
+                  <motion.path
+                    d="M3 9 C 62 3, 160 12, 236 5"
+                    stroke={isSpideyMode ? SPIDEY_RED : "#d97706"}
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                    initial={{ pathLength: 0, opacity: 0 }}
+                    whileInView={{ pathLength: 1, opacity: 0.8 }}
+                    viewport={{ once: true, amount: 0.6 }}
+                    transition={{ duration: 0.75, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+                  />
+                </svg>
               </span>
               {isSpideyMode && (
                 <span
-                  className="ml-2 font-display italic text-2xl sm:text-3xl"
+                  className="ml-2 inline-flex items-center gap-1 font-display italic text-2xl sm:text-3xl"
                   style={{ color: SPIDEY_BLUE }}
                 >
                   ✦
+                  <SpiderSenseZap className="-translate-y-2" />
                 </span>
               )}
             </h2>
@@ -137,13 +171,28 @@ export default function AboutStory() {
                 isSpideyMode ? "max-w-[260px]" : "max-w-[245px]"
               }`}
             >
-              {/* Spidey Mode Subtle Washi Tape Decor */}
-              {isSpideyMode && (
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -top-2.5 left-4 z-20 h-4 w-12 -rotate-6 rounded-xs bg-[#fef08a]/90 shadow-xs border-t border-b border-yellow-300/60"
-                />
-              )}
+              {/* Washi Tape Decor (Both Modes) */}
+              <div
+                aria-hidden="true"
+                className={`pointer-events-none absolute -top-2.5 left-4 z-20 h-4 w-12 -rotate-6 rounded-xs shadow-xs border-t border-b ${
+                  isSpideyMode
+                    ? "bg-[#fef08a]/90 border-yellow-300/60"
+                    : "bg-amber-200/75 border-amber-300/60"
+                }`}
+              />
+
+              {/* Overlapping Corner Die-Cut Sticker */}
+              <div className="absolute -bottom-3.5 -left-4 z-20">
+                {isSpideyMode ? (
+                  <SpideyBurstSticker label="THWIP!" sub="PUNE SECTOR" rotate={-8} />
+                ) : (
+                  <DieCutSticker rotate={-7} bgClass="bg-zinc-950 text-amber-300">
+                    <span className="font-mono text-[8.5px] font-bold uppercase tracking-[0.14em]">
+                      BUILDER // IN
+                    </span>
+                  </DieCutSticker>
+                )}
+              </div>
 
               {/* Mono Label at Top of Photo */}
               <p
@@ -239,9 +288,9 @@ export default function AboutStory() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.4 }}
               transition={{ duration: 0.55, delay: 0.15 }}
-              className="border-l-2 border-neutral-300 pl-6 font-display text-xl italic leading-relaxed text-neutral-700 sm:text-2xl"
+              className="border-l-2 pl-6 font-display text-xl italic leading-relaxed text-neutral-700 sm:text-2xl"
               style={{
-                borderColor: isSpideyMode ? SPIDEY_RED : undefined,
+                borderColor: isSpideyMode ? SPIDEY_RED : "#d97706",
               }}
             >
               &ldquo;{story.quote}&rdquo;

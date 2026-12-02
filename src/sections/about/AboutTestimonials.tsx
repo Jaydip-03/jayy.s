@@ -3,6 +3,11 @@
 import { motion } from "framer-motion";
 
 import Container from "@/components/ui/Container";
+import {
+  DieCutSticker,
+  SpideyBurstSticker,
+  SpiderSenseZap,
+} from "@/components/ui/StickerKit";
 import { testimonials } from "@/data/testimonials";
 import { useTheme } from "@/context/ThemeContext";
 
@@ -50,11 +55,51 @@ function HangingSpiderDoodle() {
 }
 
 const cardLayouts = [
-  { desktop: "lg:left-[18px] lg:top-[118px] lg:w-[280px]", z: "lg:z-[10]", tilt: "lg:-rotate-2", paper: "bg-[#1c1b1a]", tape: "bg-zinc-300/35" },
-  { desktop: "lg:left-[286px] lg:top-[8px] lg:w-[310px]", z: "lg:z-[30]", tilt: "lg:rotate-[1.5deg]", paper: "bg-[#202020]", tape: "bg-stone-200/35" },
-  { desktop: "lg:left-[202px] lg:top-[286px] lg:w-[335px]", z: "lg:z-[20]", tilt: "lg:-rotate-[1deg]", paper: "bg-[#191b1d]", tape: "bg-slate-200/35" },
-  { desktop: "lg:left-[620px] lg:top-[126px] lg:w-[280px]", z: "lg:z-[40]", tilt: "lg:rotate-2", paper: "bg-[#211b1c]", tape: "bg-zinc-200/35" },
-  { desktop: "lg:left-[542px] lg:top-[398px] lg:w-[300px]", z: "lg:z-[50]", tilt: "lg:-rotate-[1.5deg]", paper: "bg-[#1e1b21]", tape: "bg-neutral-200/35" },
+  {
+    desktop: "lg:left-[18px] lg:top-[118px] lg:w-[280px]",
+    z: "lg:z-[10]",
+    tilt: "lg:-rotate-2",
+    paper: "bg-[#1b1915] border-amber-400/20 hover:border-amber-400/45",
+    tape: "bg-amber-300/45",
+    reaction: "🔥 real",
+    spideyReaction: "🕸️ THWIP!",
+  },
+  {
+    desktop: "lg:left-[286px] lg:top-[8px] lg:w-[310px]",
+    z: "lg:z-[30]",
+    tilt: "lg:rotate-[1.5deg]",
+    paper: "bg-[#151c19] border-emerald-400/20 hover:border-emerald-400/45",
+    tape: "bg-emerald-300/45",
+    reaction: "💻 +5 features",
+    spideyReaction: "⚡ SPIDEY!",
+  },
+  {
+    desktop: "lg:left-[202px] lg:top-[286px] lg:w-[335px]",
+    z: "lg:z-[20]",
+    tilt: "lg:-rotate-[1deg]",
+    paper: "bg-[#151a20] border-sky-400/20 hover:border-sky-400/45",
+    tape: "bg-sky-300/45",
+    reaction: "⚡ chaos",
+    spideyReaction: "💥 BAM!",
+  },
+  {
+    desktop: "lg:left-[620px] lg:top-[126px] lg:w-[280px]",
+    z: "lg:z-[40]",
+    tilt: "lg:rotate-2",
+    paper: "bg-[#1e1619] border-rose-400/20 hover:border-rose-400/45",
+    tape: "bg-rose-300/45",
+    reaction: "📸 bro look",
+    spideyReaction: "📸 BUGLE",
+  },
+  {
+    desktop: "lg:left-[542px] lg:top-[398px] lg:w-[300px]",
+    z: "lg:z-[50]",
+    tilt: "lg:-rotate-[1.5deg]",
+    paper: "bg-[#1a1620] border-violet-400/20 hover:border-violet-400/45",
+    tape: "bg-violet-300/45",
+    reaction: "🛠️ 2am dev",
+    spideyReaction: "🕷️ ON CALL",
+  },
 ] as const;
 
 // ── Cute Jerry-style Avatar Sticker for Normal Mode ──────────────
@@ -97,7 +142,17 @@ function TestimonialCard({
   isSpideyMode: boolean;
   layout: (typeof cardLayouts)[number];
 }) {
-  const tapeColor = isSpideyMode ? "bg-[#e23636]/55" : layout.tape;
+  const tapeColor = isSpideyMode
+    ? index % 2 === 0
+      ? "bg-[#e23636]/65"
+      : "bg-[#006fb9]/65"
+    : layout.tape;
+
+  const cardSurface = isSpideyMode
+    ? index % 2 === 0
+      ? "bg-[#1c1415] border-[#e23636]/35 hover:border-[#e23636]/75"
+      : "bg-[#121820] border-[#006fb9]/35 hover:border-[#006fb9]/75"
+    : layout.paper;
 
   return (
     <motion.article
@@ -109,7 +164,7 @@ function TestimonialCard({
         delay: index * 0.08,
         ease: [0.22, 1, 0.36, 1],
       }}
-      className={`group relative isolate rounded-[3px] ${layout.paper} p-6 text-[#342f27] shadow-[3px_12px_22px_rgba(0,0,0,0.32),0_2px_3px_rgba(0,0,0,0.18)] transition-all duration-300 hover:-translate-y-1 hover:!z-[60] hover:shadow-[5px_18px_28px_rgba(0,0,0,0.42)] md:p-7 lg:absolute ${layout.desktop} ${layout.z} ${layout.tilt} lg:hover:rotate-0`}
+      className={`group relative isolate rounded-[4px] border ${cardSurface} p-6 text-[#342f27] shadow-[3px_12px_22px_rgba(0,0,0,0.4),0_2px_3px_rgba(0,0,0,0.2)] transition-all duration-300 hover:-translate-y-1.5 hover:!z-[60] hover:scale-[1.02] hover:shadow-[8px_24px_40px_rgba(0,0,0,0.55)] md:p-7 lg:absolute ${layout.desktop} ${layout.z} ${layout.tilt} lg:hover:rotate-0`}
       style={{
         backgroundImage:
           "linear-gradient(145deg, rgba(255,255,255,.055), transparent 68%), repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0px, rgba(255,255,255,.025) 1px, transparent 1px, transparent 5px)",
@@ -127,9 +182,21 @@ function TestimonialCard({
         {item.quote}
       </p>
 
-      <div className="mt-5 border-t border-white/[0.12] pt-3">
-        <p className="font-display text-lg font-semibold italic tracking-tight text-white">{item.name}</p>
-        <p className="mt-0.5 text-[11px] uppercase tracking-[0.14em] text-zinc-400">{item.role}</p>
+      <div className="mt-5 flex items-end justify-between gap-3 border-t border-white/[0.12] pt-3">
+        <div>
+          <p className="font-display text-lg font-semibold italic tracking-tight text-white">{item.name}</p>
+          <p className="mt-0.5 text-[11px] uppercase tracking-[0.14em] text-zinc-400">{item.role}</p>
+        </div>
+
+        <span
+          className={`shrink-0 rounded-full border px-2.5 py-0.5 font-mono text-[9.5px] tracking-wider ${
+            isSpideyMode
+              ? "border-white/15 bg-white/[0.06] text-white/90"
+              : "border-white/10 bg-white/[0.05] text-zinc-300"
+          }`}
+        >
+          {isSpideyMode ? layout.spideyReaction : layout.reaction}
+        </span>
       </div>
     </motion.article>
   );
@@ -140,6 +207,16 @@ export default function AboutTestimonials() {
 
   return (
     <section className="relative overflow-hidden bg-black pb-16 pt-16 text-white md:pb-24 md:pt-20">
+      {/* Subtle Atmospheric Dot Grid */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-[0.045]"
+        style={{
+          backgroundImage: "radial-gradient(rgba(255,255,255,0.85) 1px, transparent 1px)",
+          backgroundSize: "28px 28px",
+        }}
+      />
+
       {/* Spidey Mode Corner Webs */}
       {isSpideyMode && (
         <>
@@ -152,17 +229,61 @@ export default function AboutTestimonials() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.4 }}
+          viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.6 }}
-          className="flex max-w-3xl items-end justify-between gap-8"
+          className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between"
         >
-          <div>
+          <div className="max-w-2xl">
             <h2 className="font-display text-[clamp(2.5rem,6vw,3.25rem)] font-normal leading-[1.08] tracking-[-0.025em] text-white">
-              Straight from the <span className="font-display italic text-zinc-400">group chat.</span>
+              Straight from the{" "}
+              <span className="relative inline-block font-display italic text-zinc-300">
+                group chat.
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 220 14"
+                  fill="none"
+                  className="pointer-events-none absolute -bottom-1.5 left-0 h-3 w-full overflow-visible"
+                  preserveAspectRatio="none"
+                >
+                  <motion.path
+                    d="M3 9 C 58 3, 152 12, 216 5"
+                    stroke={isSpideyMode ? SPIDEY_RED : "#f59e0b"}
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                    initial={{ pathLength: 0, opacity: 0 }}
+                    whileInView={{ pathLength: 1, opacity: 0.85 }}
+                    viewport={{ once: true, amount: 0.6 }}
+                    transition={{ duration: 0.75, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+                  />
+                </svg>
+              </span>
+              {isSpideyMode && <SpiderSenseZap className="ml-2 -translate-y-2" />}
             </h2>
-            <div className="mt-4 h-px w-full max-w-2xl bg-white/20" />
+            <div className="mt-4 h-px w-full max-w-2xl bg-white/15" />
           </div>
-          {isSpideyMode && <HangingSpiderDoodle />}
+
+          <div className="flex items-center gap-4">
+            <span
+              className={`hidden sm:inline-block font-handwritten text-lg -rotate-2 ${
+                isSpideyMode ? "text-sky-400" : "text-amber-300/80"
+              }`}
+            >
+              real ones know ↘
+            </span>
+
+            {isSpideyMode ? (
+              <>
+                <SpideyBurstSticker label="DAILY BUGLE" sub="5 SOURCES" rotate={4} />
+                <HangingSpiderDoodle />
+              </>
+            ) : (
+              <DieCutSticker rotate={3} bgClass="bg-amber-400 text-zinc-950">
+                <span className="font-mono text-[9.5px] font-bold uppercase tracking-[0.14em]">
+                  GROUP CHAT // 5
+                </span>
+              </DieCutSticker>
+            )}
+          </div>
         </motion.div>
 
         <div className="relative mx-auto mt-12 flex max-w-md flex-col items-center pb-4 lg:hidden">

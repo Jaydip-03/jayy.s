@@ -500,7 +500,7 @@ export default function CommandPalette() {
                     <span className="font-mono text-xs text-zinc-500">ESC</span>
                   </button>
                 ) : (
-                  <div className="hidden sm:flex items-center gap-1 text-[11px] font-mono text-zinc-500">
+                  <div className="hidden shrink-0 whitespace-nowrap sm:flex items-center gap-1.5 text-[11px] font-mono text-zinc-500">
                     <kbd className="rounded bg-white/[0.06] px-1.5 py-0.5 border border-white/10">ESC</kbd>
                     <span>to close</span>
                   </div>
@@ -511,7 +511,10 @@ export default function CommandPalette() {
               <div
                 ref={listRef}
                 className="max-h-[58vh] overflow-y-auto p-2 sm:p-3 divide-y divide-white/[0.03] scroll-smooth"
-                style={{ scrollbarWidth: "thin" }}
+                style={{
+                  scrollbarWidth: "thin",
+                  scrollbarColor: "rgba(255,255,255,0.16) transparent",
+                }}
               >
                 {filteredItems.length === 0 ? (
                   <div className="py-12 text-center text-zinc-500">

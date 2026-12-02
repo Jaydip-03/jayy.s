@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, Database, GitBranch, Mail, Sparkles } from "lucide-react";
 
 import { Experience } from "@/types/experience";
+import { useTheme } from "@/context/ThemeContext";
 
 type ExperienceFeaturedCardProps = {
   experience: Experience;
@@ -15,13 +16,15 @@ const achievementIcons = [Sparkles, Database, Mail, GitBranch];
 export default function ExperienceFeaturedCard({
   experience,
 }: ExperienceFeaturedCardProps) {
+  const { isSpideyMode } = useTheme();
+
   return (
     <motion.article
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      className="relative grid gap-8 border-b border-white/[0.10] py-12 md:grid-cols-[150px_minmax(0,1fr)] md:gap-10 lg:grid-cols-[170px_minmax(0,1fr)] lg:py-14"
+      className="relative grid gap-8 border-b border-white/[0.10] py-10 md:grid-cols-[150px_minmax(0,1fr)] md:gap-10 lg:grid-cols-[170px_minmax(0,1fr)] lg:py-12"
     >
       {/* Left Period Column */}
       <div className="relative md:pr-6">
@@ -38,12 +41,32 @@ export default function ExperienceFeaturedCard({
         )}
       </div>
 
-      {/* Right Content Column with Timeline Rail */}
-      <div className="relative border-l border-white/[0.10] pl-7 md:pl-10">
+      {/* Right Content Column with Gradient Timeline Rail */}
+      <div className="relative pl-7 md:pl-10">
         <span
           aria-hidden="true"
-          className="absolute -left-[6.5px] top-1.5 h-3 w-3 rounded-full border-2 border-[#050505] bg-emerald-400 ring-2 ring-emerald-400/20"
+          className="absolute bottom-0 left-0 top-1.5 w-px"
+          style={{
+            background: isSpideyMode
+              ? "linear-gradient(180deg, #e23636 0%, rgba(0,111,185,0.45) 60%, rgba(255,255,255,0.06) 100%)"
+              : "linear-gradient(180deg, rgba(52,211,153,0.75) 0%, rgba(251,191,36,0.3) 55%, rgba(255,255,255,0.06) 100%)",
+          }}
         />
+        <span
+          aria-hidden="true"
+          className="absolute -left-[6.5px] top-1.5 flex h-3.5 w-3.5 items-center justify-center"
+        >
+          <span
+            className={`absolute inline-flex h-full w-full animate-ping rounded-full opacity-45 ${
+              isSpideyMode ? "bg-[#e23636]" : "bg-emerald-400"
+            }`}
+          />
+          <span
+            className={`relative h-3 w-3 rounded-full border-2 border-[#050505] ${
+              isSpideyMode ? "bg-[#e23636]" : "bg-emerald-400"
+            }`}
+          />
+        </span>
 
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
           <p className="font-mono text-xs uppercase tracking-[0.22em] text-white/45">
@@ -78,13 +101,17 @@ export default function ExperienceFeaturedCard({
               return (
                 <div
                   key={point}
-                  className="group/point flex items-start gap-3.5 border-b border-white/[0.06] py-3 first:border-t"
+                  className="group/point flex items-start gap-3.5 rounded-lg border-b border-white/[0.06] px-2.5 -mx-2.5 py-3 transition-colors duration-200 hover:bg-white/[0.03] first:border-t"
                 >
                   <Icon
                     aria-hidden="true"
-                    className="mt-0.5 h-4 w-4 shrink-0 stroke-[1.7] text-white/70 transition-transform duration-300 group-hover/point:scale-110"
+                    className={`mt-0.5 h-4 w-4 shrink-0 stroke-[1.7] text-white/65 transition-all duration-300 group-hover/point:scale-110 ${
+                      isSpideyMode
+                        ? "group-hover/point:text-[#e23636]"
+                        : "group-hover/point:text-amber-300"
+                    }`}
                   />
-                  <p className="text-xs leading-relaxed text-white/55 sm:text-sm sm:leading-6">
+                  <p className="text-xs leading-relaxed text-white/60 transition-colors group-hover/point:text-white/80 sm:text-sm sm:leading-6">
                     {point}
                   </p>
                 </div>

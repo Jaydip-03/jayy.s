@@ -1,5 +1,5 @@
-export const INTRO_EXIT_DELAY_S = 3.4;
-export const INTRO_EXIT_DURATION_S = 0.85;
+export const INTRO_EXIT_DELAY_S = 2.7;
+export const INTRO_EXIT_DURATION_S = 0.8;
 
 export const INTRO_COMPLETE_MS =
   (INTRO_EXIT_DELAY_S + INTRO_EXIT_DURATION_S) * 1000;

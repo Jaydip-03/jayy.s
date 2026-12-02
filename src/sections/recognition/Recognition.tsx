@@ -8,6 +8,7 @@ import Container from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
 import { getFeaturedRecognitions } from "@/lib/recognition";
 import { useTheme } from "@/context/ThemeContext";
+import { DieCutSticker, SpiderSenseZap } from "@/components/ui/StickerKit";
 
 import RecognitionList from "./RecognitionList";
 
@@ -92,10 +93,11 @@ export default function Recognition() {
               </span>
               {isSpideyMode && (
                 <span
-                  className="ml-2 font-display italic text-2xl sm:text-3xl"
+                  className="ml-2 inline-flex items-center gap-1 font-display italic text-2xl sm:text-3xl"
                   style={{ color: SPIDEY_BLUE }}
                 >
                   ✦
+                  <SpiderSenseZap className="-translate-y-2" />
                 </span>
               )}
             </h2>
@@ -108,7 +110,20 @@ export default function Recognition() {
           </motion.div>
 
           <div className="flex items-center gap-4">
-            {isSpideyMode && <HeroShieldSticker />}
+            {isSpideyMode ? (
+              <HeroShieldSticker />
+            ) : (
+              <DieCutSticker
+                rotate={-3}
+                bgClass="bg-white text-zinc-950"
+                className="hidden sm:inline-flex"
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
+                <span className="font-mono text-[9.5px] font-bold uppercase tracking-[0.14em]">
+                  SPRINGER PUBLISHED ✦
+                </span>
+              </DieCutSticker>
+            )}
 
             <Link
               href="/recognition"
